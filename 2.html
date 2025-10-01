@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Чамд зориулсан мэндчилгээ</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #fff0f5, #ffe4e1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #ff4d6d;
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.2em;
+      color: #444;
+    }
+    .heart {
+      font-size: 2rem;
+      position: absolute;
+      animation: fall 4s linear infinite;
+      user-select: none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="toName">Чамд зориуллаа ❤️</h1>
+  <p id="message">...</p>
+
+  <script>
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return decodeURIComponent(urlParams.get(param) || "");
+    }
+
+    const name = getQueryParam("to");
+    const msg = getQueryParam("msg");
+
+    document.getElementById("toName").innerText = `${name}-д зориулсан мэндчилгээ ❤️`;
+    document.getElementById("message").innerText = msg;
+
+    // Зүрхэн бороо үүсгэх
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>

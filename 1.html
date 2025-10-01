@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Мэндчилгээ үүсгэх</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fdf6f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px;
+    }
+    input, textarea, button {
+      font-size: 16px;
+      margin: 10px 0;
+      padding: 10px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background-color: #ff6781;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #linkResult {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🥰 Хувийн мэндчилгээ үүсгэх</h2>
+  
+  <input id="receiver" placeholder="Хэнд зориулах вэ?" />
+  <textarea id="message" rows="4" placeholder="Ямар үг хэлэх вэ?"></textarea>
+  <button onclick="generateLink()">🎁 Линк үүсгэх</button>
+
+  <div id="linkResult"></div>
+
+  <script>
+    function generateLink() {
+      const name = encodeURIComponent(document.getElementById('receiver').value.trim());
+      const msg = encodeURIComponent(document.getElementById('message').value.trim());
+
+      if (!name || !msg) {
+        alert("Нэр болон мэндчилгээгээ бөглөөрэй.");
+        return;
+      }
+
+      const base = window.location.origin + "/view.html";
+      const url = `${base}?to=${name}&msg=${msg}`;
+
+      document.getElementById("linkResult").innerHTML = `
+        Үүссэн линк: <a href="${url}" target="_blank">${url}</a>
+      `;
+    }
+  </script>
+
+</body>
+</html>
